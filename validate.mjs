@@ -55,6 +55,15 @@ if (!Array.isArray(doc.items) || doc.items.length < 5 || doc.items.length > 20) 
         if (c?.image !== undefined) errors.push(`${at}: 출연진 image를 넣지 않는다(${c?.name})`);
       });
     }
+    if (it?.metric !== undefined) {
+      const m = it.metric;
+      if (typeof m !== "object" || m === null) errors.push(`${at}: metric은 { label, value, basis } 모양이어야 한다`);
+      else {
+        if (!str(m.label, 12)) errors.push(`${at}: metric.label(무엇을 잰 숫자인지)이 없거나 12자를 넘는다`);
+        if (!str(m.value, 12) || !/\d/.test(m.value)) errors.push(`${at}: metric.value가 없거나 12자를 넘거나 숫자가 없다`);
+        if (!str(m.basis, 50)) errors.push(`${at}: metric.basis(근거: 조사 기관·회차·날짜)가 없거나 50자를 넘는다 — 근거 없는 숫자는 넣지 않는다`);
+      }
+    }
     if (!it?.synopsis) warns.push(`${at}: 줄거리가 없다`);
     if (!it?.cast?.length) warns.push(`${at}: 출연진이 없다`);
   });
