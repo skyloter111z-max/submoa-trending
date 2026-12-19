@@ -7,12 +7,10 @@ import fs from "node:fs";
 
 const file = process.argv[2] ?? "trending.json";
 const SERVICE_IDS = ["netflix", "disneyplus", "tving", "wavve", "coupangplay", "youtubepremium"]; // 구독모아 lib/merchants.ts의 OTT id와 같아야 한다
-const IMAGE_HOSTS = ["image.tmdb.org"];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const errors = [];
 const warns = [];
 const str = (v, max) => typeof v === "string" && v.trim().length > 0 && v.trim().length <= max;
-const image = (v) => { try { const u = new URL(v); return u.protocol === "https:" && IMAGE_HOSTS.includes(u.hostname); } catch { return false; } };
 
 let doc;
 try { doc = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { console.error(`읽을 수 없음: ${e.message}`); process.exit(1); }
@@ -48,13 +46,13 @@ if (!Array.isArray(doc.items) || doc.items.length < 5 || doc.items.length > 20) 
     if (it?.note !== undefined && !str(it.note, 80)) errors.push(`${at}: note가 80자를 넘는다`);
     if (it?.genre !== undefined && !str(it.genre, 20)) errors.push(`${at}: genre가 20자를 넘는다`);
     if (it?.synopsis !== undefined && !str(it.synopsis, 200)) errors.push(`${at}: synopsis가 200자를 넘는다`);
-    if (it?.image !== undefined && !image(it.image)) errors.push(`${at}: image는 ${IMAGE_HOSTS.join(", ")}의 https 주소만 된다`);
+    if (it?.image !== undefined) errors.push(`${at}: image를 넣지 않는다 — 이미지는 쓰지 않기로 했다(앱도 읽지 않는다)`);
     if (it?.cast !== undefined) {
       if (!Array.isArray(it.cast) || it.cast.length > 6) errors.push(`${at}: cast는 6명까지`);
       else it.cast.forEach((c) => {
         if (!str(c?.name, 20)) errors.push(`${at}: 출연진 이름이 없거나 20자를 넘는다`);
         if (c?.role !== undefined && !str(c.role, 30)) errors.push(`${at}: 배역이 30자를 넘는다(${c?.name})`);
-        if (c?.image !== undefined && !image(c.image)) errors.push(`${at}: 출연진 이미지 주소가 허락된 출처가 아니다(${c?.name})`);
+        if (c?.image !== undefined) errors.push(`${at}: 출연진 image를 넣지 않는다(${c?.name})`);
       });
     }
     if (!it?.synopsis) warns.push(`${at}: 줄거리가 없다`);
@@ -63,9 +61,7 @@ if (!Array.isArray(doc.items) || doc.items.length < 5 || doc.items.length > 20) 
 }
 const text = JSON.stringify(doc);
 for (const word of ["실시간", "AI 추천", "매일 갱신"]) if (text.includes(word)) errors.push(`쓰면 안 되는 말이 들어 있다: "${word}"`);
-if ((doc.items ?? []).some((it) => it?.image || it?.cast?.some((c) => c?.image)) && !str(doc.imageCredit, 60)) {
-  errors.push("이미지를 쓰면 imageCredit(출처 표기)이 있어야 한다");
-}
+if (doc.imageCredit !== undefined) errors.push("imageCredit을 넣지 않는다 — 이미지는 쓰지 않는다");
 
 for (const w of warns) console.log(`주의: ${w}`);
 if (errors.length > 0) { for (const e of errors) console.error(`오류: ${e}`); process.exit(1); }
