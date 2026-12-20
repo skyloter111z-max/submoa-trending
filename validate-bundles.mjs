@@ -72,6 +72,7 @@ if (!Array.isArray(doc.items) || doc.items.length < 1 || doc.items.length > 40) 
     if (it?.priceNote !== undefined && !str(it.priceNote, 20)) errors.push(`${at}: priceNote가 20자를 넘는다`);
     if (it?.priceNote !== undefined && it?.monthly === undefined) errors.push(`${at}: monthly 없이 priceNote만 있다`);
     if (it?.note !== undefined && !str(it.note, 60)) errors.push(`${at}: note가 60자를 넘는다`);
+    if (it?.family !== undefined && !str(it.family, 60)) errors.push(`${at}: family(함께 쓸 때 달라지는 것)가 60자를 넘는다`);
     if (it?.monthly === undefined) warns.push(`${at}: 요금이 없다`);
     if (it?.image !== undefined || it?.url !== undefined) errors.push(`${at}: image·url 칸을 넣지 않는다(앱이 읽지 않는다)`);
   });

@@ -20,7 +20,8 @@
         "kind": "ongoing"
       },
       "checkedOn": "2026-12-20",
-      "source": "네이버 앱 멤버십 화면"
+      "source": "네이버 앱 멤버십 화면",
+      "family": "콘텐츠 혜택은 함께 쓰는 사람 중 한 명만 써요"
     },
     {
       "id": "coupang-wow",
@@ -237,12 +238,12 @@
       ],
       "monthly": 14900,
       "priceNote": "개인",
-      "note": "가족 요금제는 월 20,900원(iCloud+ 200GB)",
       "term": {
         "kind": "ongoing"
       },
       "checkedOn": "2026-12-20",
-      "source": "Apple One 안내"
+      "source": "Apple One 안내",
+      "family": "가족 요금제는 월 20,900원(iCloud+ 200GB)"
     }
   ]
 }
