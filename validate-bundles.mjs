@@ -25,6 +25,8 @@ const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
 if (doc.version !== 1) errors.push("version은 1이어야 한다");
 if (!isDate(doc.updatedOn)) errors.push("updatedOn(목록을 손본 날)은 YYYY-MM-DD 날짜여야 한다");
 else if (doc.updatedOn > today) errors.push(`updatedOn(${doc.updatedOn})이 오늘(${today})보다 뒤다`);
+// 겜스고 카드 스위치. 운영자만 손으로 바꾼다(ROUTINE-BUNDLES.md). 있으면 true/false여야 한다 — 앱은 정확히 true일 때만 켠다
+if ("sharingLink" in doc && typeof doc.sharingLink !== "boolean") errors.push("sharingLink는 true 또는 false여야 한다");
 
 if (!Array.isArray(doc.items) || doc.items.length < 1 || doc.items.length > 40) {
   errors.push("items는 1~40개여야 한다");
