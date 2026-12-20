@@ -37,6 +37,7 @@ if (!Array.isArray(doc.items) || doc.items.length < 1 || doc.items.length > 40) 
     ids.add(it?.id);
     if (!str(it?.seller, 30)) errors.push(`${at}: seller(돈을 내는 곳)가 없거나 30자를 넘는다`);
     if (!str(it?.source, 40)) errors.push(`${at}: source(어디서 확인했는지)가 없거나 40자를 넘는다 — 출처 없는 묶음은 넣지 않는다`);
+    else if (/보도|기사|언론/.test(it.source)) errors.push(`${at}: source가 기사다 — 파는 곳의 공식 화면(앱·누리집·고객센터·공지)에서 확인한 것만 싣는다`);
     if (!isDate(it?.checkedOn)) errors.push(`${at}: checkedOn(확인한 날)은 YYYY-MM-DD 날짜여야 한다`);
     else if (isDate(doc.updatedOn) && it.checkedOn > doc.updatedOn) errors.push(`${at}: checkedOn이 updatedOn보다 뒤다`);
 
