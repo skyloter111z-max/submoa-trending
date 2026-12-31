@@ -32,7 +32,11 @@
           "name": "차승원",
           "role": "작곡가"
         }
-      ]
+      ],
+      "trailer": {
+        "id": "S-RAaQZHpws",
+        "channel": "넷플릭스 코리아"
+      }
     },
     {
       "rank": 2,
@@ -62,6 +66,10 @@
         "label": "시청률",
         "value": "17.5%",
         "basis": "닐슨코리아 전국 · 12회(12월 26일)"
+      },
+      "trailer": {
+        "id": "gZ-HbniudIE",
+        "channel": "SBS"
       }
     },
     {
@@ -91,6 +99,10 @@
         "label": "시청률",
         "value": "8.1%",
         "basis": "닐슨코리아 유료플랫폼 전국 · 8회(12월 27일)"
+      },
+      "trailer": {
+        "id": "DrUWWPN8-9g",
+        "channel": "tvN DRAMA"
       }
     },
     {
@@ -122,6 +134,10 @@
         "label": "시청률",
         "value": "5.0%",
         "basis": "닐슨코리아 유료플랫폼 전국 · 7회(12월 22일)"
+      },
+      "trailer": {
+        "id": "4BoKOq43TD0",
+        "channel": "tvN DRAMA"
       }
     },
     {
@@ -154,6 +170,10 @@
         "label": "시청률",
         "value": "1.6%",
         "basis": "닐슨코리아 전국 · 1회(12월 25일)"
+      },
+      "trailer": {
+        "id": "Sm-s0VuzTmQ",
+        "channel": "MBCdrama"
       }
     },
     {
@@ -185,6 +205,10 @@
         "label": "시청률",
         "value": "5.6%",
         "basis": "닐슨코리아 유료플랫폼 전국 · 8회(12월 27일)"
+      },
+      "trailer": {
+        "id": "FID3J-oszeY",
+        "channel": "JTBC Drama"
       }
     },
     {
@@ -212,7 +236,11 @@
           "name": "박성웅",
           "role": "김유신"
         }
-      ]
+      ],
+      "trailer": {
+        "id": "dg5PPnh_7sU",
+        "channel": "KBS Drama"
+      }
     },
     {
       "rank": 8,
@@ -239,7 +267,11 @@
           "name": "이수현",
           "role": "백지우"
         }
-      ]
+      ],
+      "trailer": {
+        "id": "yuoliDipGJQ",
+        "channel": "쿠팡플레이"
+      }
     },
     {
       "rank": 9,
@@ -267,7 +299,11 @@
           "name": "공민정",
           "role": "간호팀장"
         }
-      ]
+      ],
+      "trailer": {
+        "id": "5IM9sy9UnZo",
+        "channel": "쿠팡플레이"
+      }
     },
     {
       "rank": 10,
@@ -298,6 +334,10 @@
         "label": "시청률",
         "value": "17.2%",
         "basis": "닐슨코리아 전국 · 43회(12월 27일)"
+      },
+      "trailer": {
+        "id": "bsQi4m2y-kc",
+        "channel": "KBS Drama"
       }
     }
   ]

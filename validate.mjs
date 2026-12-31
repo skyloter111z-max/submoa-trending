@@ -64,6 +64,11 @@ if (!Array.isArray(doc.items) || doc.items.length < 5 || doc.items.length > 20) 
         if (!str(m.basis, 50)) errors.push(`${at}: metric.basis(근거: 조사 기관·회차·날짜)가 없거나 50자를 넘는다 — 근거 없는 숫자는 넣지 않는다`);
       }
     }
+    if (it?.trailer !== undefined) {
+      const t = it.trailer;
+      if (typeof t !== "object" || t === null || !/^[A-Za-z0-9_-]{11}$/.test(t.id ?? "")) errors.push(`${at}: trailer.id는 유튜브 영상 id 11자여야 한다(주소를 넣지 않는다)`);
+      else if (!str(t.channel, 30)) errors.push(`${at}: trailer.channel(올린 공식 채널 이름)이 없거나 30자를 넘는다`);
+    } else warns.push(`${at}: 예고편이 없다`);
     if (!it?.synopsis) warns.push(`${at}: 줄거리가 없다`);
     if (!it?.cast?.length) warns.push(`${at}: 출연진이 없다`);
   });
